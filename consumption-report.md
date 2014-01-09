@@ -33,11 +33,12 @@ Options:
 ### Practical usage
 This script helps diagnose the consumption problems when a satellite activation is failing. It is also a great tool when it comes to verifying if there is an over-allocation problem in the sub organizations.
 
-### Known issues
-- Satellite 5.3 is compatible enough for most of the api calls used but the over-allocation can't be immediately seen. use the `-o` option to check the consumption of each of your sub organizations.
-- using `-o` on org 1 may also include in the consumption what is allocated to sub organization depending on the satellite version used. don't rely on this information, rather use the standard output.
-
 ### Standard usage
 ~~~
 $ python consumption-report.py
 ~~~
+
+### Known issues
+- Satellite 5.3 is compatible enough for most of the api calls used but the over-allocation can't be immediately seen. use the `-o` option to check the consumption of each of your sub organizations.
+- using `-o` on org 1 may also include in the consumption what is allocated to sub organization depending on the satellite version used. don't rely on this information, rather use the standard output.
+
