@@ -1,0 +1,52 @@
+### Usage info
+~~~
+Usage: package-consistency-checker.py [options]
+
+Usage: package-consistency-checker.py [options] This program will clone all
+erratas and packages from the source to the destination as long as they are
+not already present in the destiation, depending on which settings are used
+REMEMBER TO BACKUP YOUR DATABASE
+
+Options:
+  --version             show program's version number and exit
+  -h, --help            show this help message and exit
+  -H SATHOST, --host=SATHOST
+                        hostname of the satellite to use, preferably a fqdn
+                        e.g. satellite.example.com
+  -l SATUSER, --login=SATUSER
+                        User to connect to satellite
+  -p SATPWD, --password=SATPWD
+                        Password to connect to satellite
+  -c DESTCHANNEL, --destChannel=DESTCHANNEL
+                        Channel to populate with the packages that don't have
+                        a path
+  -A ARCH, --arch=ARCH  Architecture to use when creating the channel and
+                        filtering packages. Defaults to x86_64 which accepts
+                        64 and 32 bits packages
+  -v, --verbose         Enables debug output
+  --keyid=KEYID         Focuses on all the packages signed by the keyid
+                        provided. Only use if you know already what keyid to
+                        remove - value to use changes from database to
+                        database.
+  --nullkeyid           Focuses on all packages with no key id
+  --packageid=PACKAGEID
+                        Focuses on the packages with the same signature as
+                        this package
+  --packagefile=PACKAGEFILE
+                        Focuses on the packages with a path identical to the
+                        entries in a file
+~~~
+
+### Practical usage
+This script is intended at finding and gathering packages that have issues in the satellite db ; to continue from there the procedure is 
+
+1. use the script to create channel(s)[multiple calls if different archs involved] 
+2. at this point if you haven't taken a backup do it.
+3. remove by force the channels after checking that you're ok removing all these packages. (I recommend the customer to check if he has any question with the packages we're about to remove, which should by default be packages with no path and duplicates) 
+4. resync the RHEL channels first (important, not customs first) then any repository then custom channels. This helps especially when the satellite relies on another source than RHN for content.
+
+Standard usage is 
+~~~
+$ python package-consistency-checker.py -H satellite.example.com -l satadmin
+~~~
+most options are not required for a standard run - and the script should only be used while involved with the support for your satellite.
