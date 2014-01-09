@@ -42,7 +42,7 @@ This script is intended at finding and gathering packages that have issues in th
 
 1. use the script to create channel(s)[multiple calls if different archs involved] 
 2. at this point if you haven't taken a backup do it.
-3. remove by force the channels after checking that you're ok removing all these packages. (I recommend the customer to check if he has any question with the packages we're about to remove, which should by default be packages with no path and duplicates) 
+3. remove by force the channels after checking that you're ok removing all these packages. (I recommend the customer to check if he has any question with the packages we're about to remove, which should by default be packages with no path and duplicates) - remove the channels using `spacewalk-remove-channel --force -c CHANELLABEL` when happy with the content of the channel to remove. add `--justdb` to not remove packages from your `/var/satellite`
 4. resync the RHEL channels first (important, not customs first) then any repository then custom channels. This helps especially when the satellite relies on another source than RHN for content.
 
 Standard usage is 
