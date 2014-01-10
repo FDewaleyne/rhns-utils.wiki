@@ -44,9 +44,12 @@ This script is intended at finding and gathering packages that have issues in th
 2. at this point if you haven't taken a backup do it.
 3. remove by force the channels after checking that you're ok removing all these packages. (I recommend the customer to check if he has any question with the packages we're about to remove, which should by default be packages with no path and duplicates) - remove the channels using `spacewalk-remove-channel --force -c CHANELLABEL` when happy with the content of the channel to remove. add `--justdb` to not remove packages from your `/var/satellite`
 4. resync the RHEL channels first (important, not customs first) then any repository then custom channels. This helps especially when the satellite relies on another source than RHN for content.
+5. for cloned channels, re-sync their content from their parents (for exemple with `spacewalk-clone-by-date` or with the sync utility from the channel management pages)
 
-Standard usage is 
+### Standard usage is 
 ~~~
 $ python package-consistency-checker.py -H satellite.example.com -l satadmin
 ~~~
 most options are not required for a standard run - and the script should only be used while involved with the support for your satellite.
+
+**Note**
