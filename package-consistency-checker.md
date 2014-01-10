@@ -52,4 +52,4 @@ $ python package-consistency-checker.py -H satellite.example.com -l satadmin
 ~~~
 most options are not required for a standard run - and the script should only be used while involved with the support for your satellite.
 
-**Note**
+**Note** keyid is NOT the key id as outputed by `rpm -Kv` but ID pointing to the place where the full key is stored.
