@@ -36,6 +36,7 @@ Options:
                         Focuses on the packages with a path identical to the
                         entries in a file
 ~~~
+_**important note**: `keyid` is *not* the output of `rpm -Kv` but the ID for that key in the satellite, which isn't stored the same way it's displayed by rpm either. if you don't know the value but know a package signed with that key use `packageid` instead_
 
 ### Practical usage
 This script is intended at finding and gathering packages that have issues in the satellite db ; to continue from there the procedure is 
