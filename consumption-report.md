@@ -1,3 +1,6 @@
+### Practical usage
+This script helps diagnose the consumption problems when a satellite activation is failing. It is also a great tool when it comes to verifying if there is an over-allocation problem in the sub organizations.
+
 ### Usage
 ~~~
 Usage: usage : consumption-report.py [-e "entitlement_label" [-s]] [-o orgid] [-l]
@@ -29,9 +32,6 @@ Options:
                         baseorg
   -v, --verbose         activate verbose output
 ~~~
-
-### Practical usage
-This script helps diagnose the consumption problems when a satellite activation is failing. It is also a great tool when it comes to verifying if there is an over-allocation problem in the sub organizations.
 
 ### Standard usage
 ~~~
