@@ -1,7 +1,8 @@
-Script used to cause the events that will trigger a regeneration of repodata in satellite.
+_Script used to cause the events that will trigger a regeneration of repodata in satellite._
 
-a link to download the script from the latest raw is available : [http://bit.ly/regen-repodata](http://bit.ly/regen-repodata)
+_A link to download the script from the latest raw is available : [http://bit.ly/regen-repodata](http://bit.ly/regen-repodata)_
 
+## Usage info
 ~~~
 Usage: regen-repodata.py -c channelname|-l|-a [-f]
  Requests to a satellite that a channel's repodata is regenerated
@@ -59,3 +60,6 @@ the format of the file should be
     password=satellitepassword
 
 note that the content in `[baseorg]` isn't required ; if `[default]` is missing the configuration file will be ignored.
+
+## Why use this rather than spacewalk-api
+This script will refuse to queue in a job for a channel that can't have repodata generated for it. It will always use the api to check that the channels it is being asked to trigger the regeneration for have a checksum type associated to them.
