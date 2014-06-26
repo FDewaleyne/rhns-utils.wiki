@@ -1,3 +1,5 @@
+_script available in : [https://github.com/FDewaleyne/rhns-utils/tree/master/db-tools](https://github.com/FDewaleyne/rhns-utils/tree/master/db-tools)_
+
 ### Usage info
 ~~~
 Usage: package-consistency-checker.py [options]
