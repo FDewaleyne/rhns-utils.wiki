@@ -55,7 +55,7 @@ Options:
                         used
 
 ~~~
-_**important note**: `keyid` is *not* the output of `rpm -Kv` but the ID for that key in the satellite, which isn't stored the same way it's displayed by rpm either. if you don't know the value but know a package signed with that key use `packageid` instead ; `packageid` will only work if there is a key association, otherwise use `--nokeyassoc` to select all packages with no key association_
+_**important note**: `keyid` is *not* the output of `rpm -Kv` but the ID for that key in the satellite, which isn't stored the same way it's displayed by rpm either. if you don't know the value but know a package signed with that key use `--packageid` instead ; `--packageid` will only work if there is a key association, otherwise use `--nokeyassoc` to select all packages with no key association_
 
 ### Practical usage
 This script is intended at finding and gathering packages that have issues in the satellite db ; to continue from there the procedure is 
