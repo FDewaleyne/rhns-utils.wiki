@@ -76,3 +76,6 @@ most options are not required for a standard run - and the script should only be
 
 ### Difference between `--nullkeyid` and `--nokeyassoc`
 the option `--nullkeyid` focuses on entries that have `NULL` for value instead of a key id ; `--nokeyassoc` focuses on all entries that don't exist in the table listing the key ids.
+
+### When to use `spacewalk-data-fsck`
+`spacewalk-data-fsck` should be used for situations where the paths are incorrect.
