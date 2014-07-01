@@ -4,41 +4,58 @@ _script available in : [https://github.com/FDewaleyne/rhns-utils/tree/master/db-
 ~~~
 Usage: package-consistency-checker.py [options]
 
-Usage: package-consistency-checker.py [options] This program will clone all
-erratas and packages from the source to the destination as long as they are
-not already present in the destiation, depending on which settings are used
-REMEMBER TO BACKUP YOUR DATABASE
+This program will clone all erratas and packages from the source to the
+destination as long as they are not already present in the destiation,
+depending on which settings are used  REMEMBER TO BACKUP YOUR DATABASE
 
 Options:
   --version             show program's version number and exit
   -h, --help            show this help message and exit
-  -H SATHOST, --host=SATHOST
+  -v, --verbose         Enables debug output
+
+  Connection options:
+    Required options
+
+    -H SATHOST, --host=SATHOST
                         hostname of the satellite to use, preferably a fqdn
                         e.g. satellite.example.com
-  -l SATUSER, --login=SATUSER
+    -l SATUSER, --login=SATUSER
                         User to connect to satellite
-  -p SATPWD, --password=SATPWD
+    -p SATPWD, --password=SATPWD
                         Password to connect to satellite
-  -c DESTCHANNEL, --destChannel=DESTCHANNEL
+
+  General options:
+    Can be used in all calls, are not required
+
+    -c DESTCHANNEL, --destChannel=DESTCHANNEL
                         Channel to populate with the packages that don't have
                         a path
-  -A ARCH, --arch=ARCH  Architecture to use when creating the channel and
+    -A ARCH, --arch=ARCH
+                        Architecture to use when creating the channel and
                         filtering packages. Defaults to x86_64 which accepts
                         64 and 32 bits packages
-  -v, --verbose         Enables debug output
-  --keyid=KEYID         Focuses on all the packages signed by the keyid
+
+  Special action options:
+    Use only one of those
+
+    --keyid=KEYID       Focuses on all the packages signed by the keyid
                         provided. Only use if you know already what keyid to
                         remove - value to use changes from database to
                         database.
-  --nullkeyid           Focuses on all packages with no key id
-  --packageid=PACKAGEID
+    --nullkeyid         Focuses on all packages with no key id
+    --packageid=PACKAGEID
                         Focuses on the packages with the same signature as
                         this package
-  --packagefile=PACKAGEFILE
+    --packagefile=PACKAGEFILE
                         Focuses on the packages with a path identical to the
                         entries in a file
+    --nokeyassoc        Focuses on packages that don't have an entry in the
+                        key association table
+    --normal            Normal run - used by default if no special option is
+                        used
+
 ~~~
-_**important note**: `keyid` is *not* the output of `rpm -Kv` but the ID for that key in the satellite, which isn't stored the same way it's displayed by rpm either. if you don't know the value but know a package signed with that key use `packageid` instead_
+_**important note**: `keyid` is *not* the output of `rpm -Kv` but the ID for that key in the satellite, which isn't stored the same way it's displayed by rpm either. if you don't know the value but know a package signed with that key use `packageid` instead ; `packageid` will only work if there is a key association, otherwise use `--nokeyassoc` to select all packages with no key association_
 
 ### Practical usage
 This script is intended at finding and gathering packages that have issues in the satellite db ; to continue from there the procedure is 
