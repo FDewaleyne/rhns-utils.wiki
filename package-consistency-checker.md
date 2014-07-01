@@ -75,7 +75,7 @@ most options are not required for a standard run - and the script should only be
 **Note** _`keyid` is NOT the key id as outputed by `rpm -Kv` but ID pointing to the place where the full key is stored. If in doubt use `--packageid` instead, using the ID of a known affected package._
 
 ### Difference between `--nullkeyid` and `--nokeyassoc`
-the option `--nullkeyid` focuses on entries that have `NULL` for value instead of a key id ; `--nokeyassoc` focuses on all entries that don't exist in the table listing the key ids.
+the option `--nullkeyid` focuses on entries that have a `NULL` value for the key signature but are in the table of packages signed ; `--nokeyassoc` focuses on all entries that don't exist in the table listing the key ids.
 
 ### When to use `spacewalk-data-fsck`
 `spacewalk-data-fsck` should be used for situations where the paths are incorrect.
