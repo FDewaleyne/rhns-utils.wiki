@@ -66,16 +66,22 @@ This script is intended at finding and gathering packages that have issues in th
 4. resync the RHEL channels first (important, not customs first) then any repository then custom channels. This helps especially when the satellite relies on another source than RHN for content.
 5. for cloned channels, re-sync their content from their parents (for exemple with `spacewalk-clone-by-date` or with the sync utility from the channel management pages)
 
-### Standard usage is 
+#### Duplicate removal
 ~~~
 $ python package-consistency-checker.py -H satellite.example.com -l satadmin
 ~~~
 most options are not required for a standard run - and the script should only be used while involved with the support for your satellite.
 
-**Note** _`keyid` is NOT the key id as outputed by `rpm -Kv` but ID pointing to the place where the full key is stored. If in doubt use `--packageid` instead, using the ID of a known affected package._
+**Note** _`keyid` is NOT the key id as outputed by `rpm -Kv` but ID pointing to the place where the full key is stored._
 
-### Difference between `--nullkeyid` and `--nokeyassoc`
-the option `--nullkeyid` focuses on entries that have a `NULL` value for the key signature but are in the table of packages signed ; `--nokeyassoc` focuses on all entries that don't exist in the table listing the key ids.
+#### Removal of packages with a specific signature
+That can be done for special scenarios with `--packageid` option. This usually involves packages signed with a key known to the satellite.
 
-### When to use `spacewalk-data-fsck`
-`spacewalk-data-fsck` should be used for situations where the paths are incorrect.
+#### Removal of entries that have Null for signature 
+The `--nullkeyid` focuses on entries that have a `NULL` value for the key signature but are in the table of packages signed ; this is rare and may not be required.
+
+#### Removal of packages that don't have a signature in the database
+The option  `--nokeyassoc` focuses on all entries that don't exist in the table listing the key ids. That may select packages from RHEL4 and under but also custom packages uploaded that have no signature.
+
+#### When to use `spacewalk-data-fsck` instead
+`spacewalk-data-fsck` should be used for situations where the paths are incorrect / Null. This script can only remove entries, spacewalk-data-fsck can do more.
