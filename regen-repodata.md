@@ -62,5 +62,9 @@ the format of the file should be
 note that the content in `[baseorg]` isn't required ; if `[default]` is missing the configuration file will be ignored.
 
 ## FAQ
+
 ### Why use this rather than spacewalk-api
 This script will refuse to queue in a job for a channel that can't have repodata generated for it. It will always use the api to check that the channels it is being asked to trigger the regeneration for have a checksum type associated to them. It also has the ability to remove other tasks from the database if incorrect requests are already in the database and can force the repodata regeneration, which can only be done either by inserting the request in the database a special way or by changing the date / removing the existing repodata.
+
+### Is this script required for normal usage?
+No, not at all, satellite should regenerate the repodata as required - every single client request triggers the evaluation of whether or not the repodata should be regenerated. If using the script becomes part of your normal usage consider raising a bug, this script is meant to be used to save time in debugging repodata generation issues.
