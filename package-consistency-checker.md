@@ -1,6 +1,6 @@
 _script available in : [https://github.com/FDewaleyne/rhns-utils/tree/master/db-tools](https://github.com/FDewaleyne/rhns-utils/tree/master/db-tools)_
 
-### Usage info
+## Usage info
 ~~~
 Usage: package-consistency-checker.py [options]
 
@@ -57,7 +57,7 @@ Options:
 ~~~
 _**important note**: `keyid` is *not* the output of `rpm -Kv` but the ID for that key in the satellite, which isn't stored the same way it's displayed by rpm either. if you don't know the value but know a package signed with that key use `--packageid` instead ; `--packageid` will only work if there is a key association, otherwise use `--nokeyassoc` to select all packages with no key association_
 
-### Practical usage
+## Practical usage
 This script is intended at finding and gathering packages that have issues in the satellite db ; to continue from there the procedure is 
 
 1. use the script to create channel(s)[multiple calls if different archs involved] 
@@ -66,7 +66,7 @@ This script is intended at finding and gathering packages that have issues in th
 4. resync the RHEL channels first (important, not customs first) then any repository then custom channels. This helps especially when the satellite relies on another source than RHN for content.
 5. for cloned channels, re-sync their content from their parents (for exemple with `spacewalk-clone-by-date` or with the sync utility from the channel management pages)
 
-#### Duplicate removal
+### Duplicate removal
 ~~~
 $ python package-consistency-checker.py -H satellite.example.com -l satadmin
 ~~~
@@ -74,14 +74,14 @@ most options are not required for a standard run - and the script should only be
 
 **Note** _`keyid` is NOT the key id as outputed by `rpm -Kv` but ID pointing to the place where the full key is stored._
 
-#### Removal of packages with a specific signature
+### Removal of packages with a specific signature
 That can be done for special scenarios with `--packageid` option. This usually involves packages signed with a key known to the satellite.
 
-#### Removal of entries that have Null for signature 
+### Removal of entries that have Null for signature 
 The `--nullkeyid` focuses on entries that have a `NULL` value for the key signature but are in the table of packages signed ; this is rare and may not be required.
 
-#### Removal of packages that don't have a signature in the database
+### Removal of packages that don't have a signature in the database
 The option  `--nokeyassoc` focuses on all entries that don't exist in the table listing the key ids. That may select packages from RHEL4 and under but also custom packages uploaded that have no signature.
 
-#### When to use `spacewalk-data-fsck` instead
+### When to use `spacewalk-data-fsck` instead
 `spacewalk-data-fsck` should be used for situations where the paths are incorrect / Null. This script can only remove entries, spacewalk-data-fsck can do more.
