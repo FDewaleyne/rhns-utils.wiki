@@ -41,4 +41,6 @@ options:
                         satellite before use.
 ~~~
 
-this page is a filler that will be edited later
+this page is a filler that will be edited later.
+
+script [here](https://github.com/FDewaleyne/rhns-utils/blob/master/db-tools/rhns-remove-unknown-provider.py)
