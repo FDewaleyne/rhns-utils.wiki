@@ -1,3 +1,8 @@
+_This tool backs up a package's channel relations, removes it from the db, then can be used to restore the relations after the package was re-added._
+
+The script can be found [here](https://github.com/FDewaleyne/rhns-utils/blob/master/db-tools/rhns-remove-package.py)
+
+## Usage information
 ~~~
 Usage: rhns-remove-package.py [options]
 
@@ -45,4 +50,22 @@ Options:
                         the search
 ~~~
 
-functions like rhns-remove-unknown-provider (based on the same code) but affects only one package.
+## How to use the script
+1. Do a full backup of your database
+2. Use the script to backup the list of packages affected (or remove, you will have the option to make a backup. This backup is *not* a full database backup and only indicates what packages to try to associate back again in custom channels)
+  ~~~
+  # python rhns-remove-package.py --remove -f rhns-backup
+3. sync the whole satellite again on a clean cache
+  ~~~
+  # rm -rvf /var/cache/rhn/satsync/*
+  # satellite-sync --debug-level=5 
+  ~~~
+4. refresh the rhn-search index (you may need to also update your satellite if you don't use the latest schema - the first few schema released for satellite 5.6 are known to have issues with this!)
+  ~~~
+  # service rhn-search cleanindex
+  ~~~
+  _wait 15 minutes to an hour to regenerate the index - this will ensure that we have good matches later_
+5. run the restoration
+  ~~~
+  # python rhns-remove-package.py --restore -f rhns-backup | tee rhns-restore.out
+  ~~~
