@@ -1,8 +1,4 @@
-*script found [here](https://github.com/FDewaleyne/rhns-utils/blob/master/db-tools/rhns-package-infos.py)*
----
-
 ### Usage
-
 ~~~
 Usage: rhns-package-infos.py [options]
 
@@ -16,6 +12,6 @@ Options:
   -p PACKAGEID, --packageid=PACKAGEID
                         the package ID to get info from
 ~~~
-
+_script available [here](https://github.com/FDewaleyne/rhns-utils/blob/master/db-tools/rhns-package-infos.py)_
 ### Practical usage
 This is a script that will just capture and output some information regarding a package. It is still in beta and has been recently updated to work, but its usefulness may need to be increased.
