@@ -1,6 +1,8 @@
 *script found [here](https://github.com/FDewaleyne/rhns-utils/blob/master/db-tools/rhns-package-infos.py)*
-~~~
+---
+
 ### Usage
+
 ~~~
 Usage: rhns-package-infos.py [options]
 
